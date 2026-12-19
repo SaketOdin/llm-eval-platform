@@ -1,0 +1,46 @@
+# Self-eval suite used by the CI gate. Runs fully offline: the fake target answers
+# from reference data and the fake judge is a deterministic heuristic.
+name = "rag-ci"
+description = "RAG answer + retrieval quality on the Acme handbook/runbook QA set (offline, fake target)"
+dataset = "../datasets/rag_qa.jsonl"
+split = "test"
+primary_metric = "token_f1"
+pairwise_rubric = "../rubrics/rag_correctness.md"
+
+[target]
+type = "fake"
+degrade = 0.0   # raise to simulate a regression, e.g. --set target.degrade=0.3
+noise = 0.3     # lossy paraphrases on ~30% of items -> realistic score variance
+seed = 7
+
+[judge]
+type = "fake"
+
+[[graders]]
+type = "token_f1"
+pass_threshold = 0.5
+
+[[graders]]
+type = "contains"
+
+[[graders]]
+type = "hit_at_k"
+k = 1
+
+[[graders]]
+type = "mrr"
+
+[[graders]]
+type = "ndcg"
+k = 5
+
+[[graders]]
+type = "judge"
+rubric_file = "../rubrics/rag_correctness.md"
+pass_threshold = 4
+
+[gate]
+alpha = 0.05
+max_drop = 0.02
+min_score = 0.6
+metrics = ["token_f1", "hit@1", "judge"]

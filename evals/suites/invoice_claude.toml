@@ -1,0 +1,18 @@
+# Live structured-extraction suite against Claude.
+name = "invoice-claude"
+description = "Invoice field extraction to JSON with Claude"
+dataset = "../datasets/invoice_extraction.jsonl"
+split = "test"
+primary_metric = "json_schema"
+
+[target]
+type = "claude"
+prompt = "invoice_extract@v1"
+effort = "low"
+
+[[graders]]
+type = "json_schema"
+schema = { type = "object", required = ["invoice_id", "vendor", "amount", "currency"], properties = { invoice_id = { type = "string", pattern = "^INV-[0-9]{4}$" }, vendor = { type = "string", minLength = 1 }, amount = { type = "number", exclusiveMinimum = 0 }, currency = { type = "string", enum = ["USD", "EUR", "GBP", "INR"] } } }
+
+[[graders]]
+type = "regex"

@@ -1,0 +1,6 @@
+### system
+Extract invoice fields from the user's text. Return only the JSON object with
+invoice_id (string), vendor (string), amount (number) and currency (ISO 4217 code).
+
+### user
+<text>{{input.text}}</text>

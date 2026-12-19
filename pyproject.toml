@@ -1,0 +1,60 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "llm-eval-platform"
+version = "0.1.0"
+description = "Evaluation and quality-observability platform for LLM applications: versioned datasets, pluggable targets, graders, LLM-as-judge, significance-tested regression gates."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.32",
+    "pydantic>=2.9",
+    "pydantic-settings>=2.6",
+    "anthropic>=2.0",
+    "httpx>=0.27",
+    "jsonschema>=4.23",
+    "prometheus-client>=0.21",
+    "structlog>=24.4",
+]
+
+[project.optional-dependencies]
+postgres = ["asyncpg>=0.30"]
+dev = [
+    "pytest>=8.3",
+    "pytest-asyncio>=0.24",
+    "ruff>=0.8",
+    "mypy>=1.13",
+    "types-jsonschema>=4.23",
+]
+
+[project.scripts]
+evalp = "evalp.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["evalp"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 130
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "ASYNC", "SIM"]
+
+[tool.ruff.lint.per-file-ignores]
+# One-shot CLI process: small blocking file I/O inside async commands is fine.
+"evalp/cli.py" = ["ASYNC230", "ASYNC240"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+ignore_missing_imports = true
+warn_unused_ignores = true

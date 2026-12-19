@@ -1,0 +1,23 @@
+# Structured-output suite (offline). The JSON-schema grader checks shape, exact checks content.
+name = "invoice-ci"
+description = "Invoice field extraction to JSON (offline, fake target)"
+dataset = "../datasets/invoice_extraction.jsonl"
+split = "test"
+primary_metric = "json_schema"
+
+[target]
+type = "fake"
+
+[[graders]]
+type = "json_schema"
+schema = { type = "object", required = ["invoice_id", "vendor", "amount", "currency"], additionalProperties = false, properties = { invoice_id = { type = "string", pattern = "^INV-[0-9]{4}$" }, vendor = { type = "string", minLength = 1 }, amount = { type = "number", exclusiveMinimum = 0 }, currency = { type = "string", enum = ["USD", "EUR", "GBP", "INR"] } } }
+
+[[graders]]
+type = "exact"
+normalize = false
+
+[[graders]]
+type = "regex"
+
+[gate]
+metrics = ["json_schema", "exact"]

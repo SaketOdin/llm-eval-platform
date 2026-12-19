@@ -1,0 +1,41 @@
+# Evaluate the sibling enterprise-rag-platform end to end over HTTP.
+# Start it (`uvicorn app.main:app` there), upload data/sample/*.md, then:
+#   RAG_API_KEY=dev-key evalp run evals/suites/rag_http.toml
+name = "rag-http"
+description = "enterprise-rag-platform /v1/query: answers + retrieved sources"
+dataset = "../datasets/rag_qa.jsonl"
+split = "test"
+primary_metric = "contains"
+concurrency = 4
+
+[target]
+type = "http"
+url = "http://localhost:8000/v1/query"
+headers = { "X-API-Key" = "${RAG_API_KEY}" }
+payload = { question = "{{input.question}}", top_k = 5 }
+text_path = "answer"
+retrieved_ids_path = "citations[*].filename"
+model_label = "enterprise-rag-platform"
+
+[judge]
+type = "fake"
+
+[[graders]]
+type = "contains"
+
+[[graders]]
+type = "token_f1"
+
+[[graders]]
+type = "hit_at_k"
+k = 1
+
+[[graders]]
+type = "mrr"
+
+[[graders]]
+type = "ndcg"
+k = 5
+
+[gate]
+metrics = ["contains", "hit@1"]

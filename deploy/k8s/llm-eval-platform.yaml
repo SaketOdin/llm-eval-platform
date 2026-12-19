@@ -1,0 +1,97 @@
+# Kubernetes manifests. Postgres is expected to be a managed service (RDS / Cloud SQL).
+apiVersion: v1
+kind: Namespace
+metadata: { name: evalp }
+---
+apiVersion: v1
+kind: ConfigMap
+metadata: { name: evalp-config, namespace: evalp }
+data:
+  EVALP_ENV: prod
+  EVALP_STORE_BACKEND: postgres
+  EVALP_JUDGE_PROVIDER: claude
+  EVALP_JUDGE_MODEL: claude-opus-5-5
+  EVALP_JUDGE_EFFORT: medium
+  EVALP_CONCURRENCY: "8"
+---
+# Secrets (EVALP_DATABASE_URL, ANTHROPIC_API_KEY, EVALP_API_KEYS, RAG_API_KEY) live in
+# `evalp-secrets`, ideally synced from a secrets manager via External Secrets Operator.
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: evalp-api, namespace: evalp }
+spec:
+  replicas: 2
+  selector: { matchLabels: { app: evalp-api } }
+  template:
+    metadata:
+      labels: { app: evalp-api }
+      annotations: { prometheus.io/scrape: "true", prometheus.io/port: "8000" }
+    spec:
+      securityContext: { runAsNonRoot: true, runAsUser: 10001 }
+      containers:
+        - name: api
+          image: ghcr.io/saketodin/llm-eval-platform:latest
+          ports: [{ containerPort: 8000 }]
+          envFrom: [{ configMapRef: { name: evalp-config } }, { secretRef: { name: evalp-secrets } }]
+          resources:
+            requests: { cpu: 250m, memory: 256Mi }
+            limits: { cpu: "1", memory: 512Mi }
+          readinessProbe: { httpGet: { path: /readyz, port: 8000 }, periodSeconds: 5 }
+          livenessProbe: { httpGet: { path: /healthz, port: 8000 }, periodSeconds: 10 }
+          securityContext: { allowPrivilegeEscalation: false, readOnlyRootFilesystem: true }
+          volumeMounts: [{ name: data, mountPath: /data }]
+      volumes: [{ name: data, emptyDir: {} }]
+---
+apiVersion: v1
+kind: Service
+metadata: { name: evalp-api, namespace: evalp }
+spec:
+  selector: { app: evalp-api }
+  ports: [{ port: 80, targetPort: 8000 }]
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata: { name: evalp-api, namespace: evalp }
+spec:
+  scaleTargetRef: { apiVersion: apps/v1, kind: Deployment, name: evalp-api }
+  minReplicas: 2
+  maxReplicas: 10
+  metrics:
+    - type: Resource
+      resource: { name: cpu, target: { type: Utilization, averageUtilization: 70 } }
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata: { name: evalp-api, namespace: evalp }
+spec:
+  minAvailable: 1
+  selector: { matchLabels: { app: evalp-api } }
+---
+# Nightly scheduled eval of the production RAG service; results land in Postgres
+# and show up in the API's run history / reports. Exit code 1 (regression) fails the Job,
+# which your alerting on failed Jobs picks up.
+apiVersion: batch/v1
+kind: CronJob
+metadata: { name: evalp-nightly-rag, namespace: evalp }
+spec:
+  schedule: "0 2 * * *"
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 5
+  jobTemplate:
+    spec:
+      backoffLimit: 0
+      activeDeadlineSeconds: 3600
+      template:
+        spec:
+          restartPolicy: Never
+          securityContext: { runAsNonRoot: true, runAsUser: 10001 }
+          containers:
+            - name: eval
+              image: ghcr.io/saketodin/llm-eval-platform:latest
+              args: ["evalp", "run", "evals/suites/rag_http.toml", "--tag", "nightly",
+                     "--set", "target.url=http://rag-api.rag.svc.cluster.local/v1/query"]
+              envFrom: [{ configMapRef: { name: evalp-config } }, { secretRef: { name: evalp-secrets } }]
+              resources:
+                requests: { cpu: 100m, memory: 256Mi }
+                limits: { cpu: 500m, memory: 512Mi }

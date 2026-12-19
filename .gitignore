@@ -1,0 +1,18 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+.env
+.coverage
+htmlcov/
+# local run history / scratch outputs
+*.db
+*.db-shm
+*.db-wal
+report.html
+batch_manifest.json

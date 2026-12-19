@@ -1,0 +1,2709 @@
+{
+  "run": {
+    "run_id": "a56918c906924495",
+    "suite": "rag-ci",
+    "dataset_name": "rag_qa",
+    "dataset_hash": "3d5445f812e9c6d9c22056b471706e05d4e502bb15751bfa4ffd6591406148a4",
+    "split": "test",
+    "target_type": "fake",
+    "target_config": {
+      "degrade": 0.0,
+      "noise": 0.3,
+      "seed": 7,
+      "refuse_tag": null,
+      "model": "fake-model"
+    },
+    "target_config_hash": "e50b1f7986c0b4ff71ba4ea4dec4c1d4ba9b49e3bbed4c5adf3649a78708e5a1",
+    "prompt": null,
+    "model": "fake-model",
+    "params": {},
+    "judge": {
+      "judge": "fake",
+      "position_bias": null,
+      "tie_margin": 0.05
+    },
+    "primary_metric": "token_f1",
+    "graders": [
+      "token_f1",
+      "contains",
+      "hit@1",
+      "mrr",
+      "ndcg@5",
+      "judge"
+    ],
+    "status": "completed",
+    "error": null,
+    "tags": [
+      "baseline"
+    ],
+    "git_sha": null,
+    "started_at": "2026-12-19T12:16:59.646421Z",
+    "finished_at": "2026-12-19T12:16:59.890622Z",
+    "metrics": {
+      "token_f1": {
+        "mean": 0.9333044733044733,
+        "ci_low": 0.9016354016354016,
+        "ci_high": 0.9641269841269842,
+        "n": 30,
+        "n_ungraded": 0,
+        "pass_rate": 1.0
+      },
+      "contains": {
+        "mean": 0.7277777777777777,
+        "ci_low": 0.5666666666666667,
+        "ci_high": 0.8777777777777778,
+        "n": 30,
+        "n_ungraded": 0,
+        "pass_rate": 0.7
+      },
+      "hit@1": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "n": 30,
+        "n_ungraded": 0,
+        "pass_rate": 1.0
+      },
+      "mrr": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "n": 30,
+        "n_ungraded": 0,
+        "pass_rate": 1.0
+      },
+      "ndcg@5": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "n": 30,
+        "n_ungraded": 0,
+        "pass_rate": 1.0
+      },
+      "judge": {
+        "mean": 0.925,
+        "ci_low": 0.8833333333333333,
+        "ci_high": 0.9666666666666667,
+        "n": 30,
+        "n_ungraded": 0,
+        "pass_rate": 1.0
+      }
+    },
+    "totals": {
+      "items": 30,
+      "errors": 0,
+      "refusals": 0,
+      "cached_items": 0,
+      "target_input_tokens": 439,
+      "target_output_tokens": 411,
+      "target_cost_usd": 0.0,
+      "judge_input_tokens": 0,
+      "judge_output_tokens": 0,
+      "judge_cost_usd": 0.0,
+      "retries": 0,
+      "wall_seconds": 0.241
+    }
+  },
+  "items": [
+    {
+      "run_id": "a56918c906924495",
+      "item_id": "rag-001",
+      "response": {
+        "text": "Full-time employees 24 days paid annual per calendar",
+        "retrieved_ids": [
+          "employee_handbook.md",
+          "faq.md",
+          "release_notes.md",
+          "glossary.md"
+        ],
+        "outcome": "ok",
+        "error": null,
+        "model": "fake-model",
+        "latency_ms": 0.0,
+        "input_tokens": 19,
+        "output_tokens": 13,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0,
+        "cost_usd": 0.0,
+        "raw": {}
+      },
+      "grades": {
+        "token_f1": {
+          "grader": "token_f1",
+          "score": 0.8,
+          "passed": true,
+          "details": {},
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "contains": {
+          "grader": "contains",
+          "score": 1.0,
+          "passed": true,
+          "details": {
+            "missing": []
+          },
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "hit@1": {
+          "grader": "hit@1",
+          "score": 1.0,
+          "passed": true,
+          "details": {},
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "mrr": {
+          "grader": "mrr",
+          "score": 1.0,
+          "passed": true,
+          "details": {},
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "ndcg@5": {
+          "grader": "ndcg@5",
+          "score": 1.0,
+          "passed": true,
+          "details": {},
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "judge": {
+          "grader": "judge",
+          "score": 0.75,
+          "passed": true,
+          "details": {
+            "raw_score": 4,
+            "reasoning": "heuristic quality=0.80"
+          },
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        }
+      },
+      "cached": false,
+      "attempts": 1
+    },
+    {
+      "run_id": "a56918c906924495",
+      "item_id": "rag-002",
+      "response": {
+        "text": "Up to 5 days of unused annual leave can be carried forward to the next year.",
+        "retrieved_ids": [
+          "employee_handbook.md",
+          "faq.md",
+          "release_notes.md",
+          "glossary.md"
+        ],
+        "outcome": "ok",
+        "error": null,
+        "model": "fake-model",
+        "latency_ms": 0.0,
+        "input_tokens": 17,
+        "output_tokens": 19,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0,
+        "cost_usd": 0.0,
+        "raw": {}
+      },
+      "grades": {
+        "token_f1": {
+          "grader": "token_f1",
+          "score": 1.0,
+          "passed": true,
+          "details": {},
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "contains": {
+          "grader": "contains",
+          "score": 1.0,
+          "passed": true,
+          "details": {
+            "missing": []
+          },
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "hit@1": {
+          "grader": "hit@1",
+          "score": 1.0,
+          "passed": true,
+          "details": {},
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "mrr": {
+          "grader": "mrr",
+          "score": 1.0,
+          "passed": true,
+          "details": {},
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "ndcg@5": {
+          "grader": "ndcg@5",
+          "score": 1.0,
+          "passed": true,
+          "details": {},
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "judge": {
+          "grader": "judge",
+          "score": 1.0,
+          "passed": true,
+          "details": {
+            "raw_score": 5,
+            "reasoning": "heuristic quality=1.00"
+          },
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        }
+      },
+      "cached": false,
+      "attempts": 1
+    },
+    {
+      "run_id": "a56918c906924495",
+      "item_id": "rag-003",
+      "response": {
+        "text": "Leave above carry-forward limit on 31",
+        "retrieved_ids": [
+          "employee_handbook.md",
+          "faq.md",
+          "release_notes.md",
+          "glossary.md"
+        ],
+        "outcome": "ok",
+        "error": null,
+        "model": "fake-model",
+        "latency_ms": 0.0,
+        "input_tokens": 17,
+        "output_tokens": 9,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0,
+        "cost_usd": 0.0,
+        "raw": {}
+      },
+      "grades": {
+        "token_f1": {
+          "grader": "token_f1",
+          "score": 0.8571428571428571,
+          "passed": true,
+          "details": {},
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "contains": {
+          "grader": "contains",
+          "score": 0.0,
+          "passed": false,
+          "details": {
+            "missing": [
+              "31 March"
+            ]
+          },
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "hit@1": {
+          "grader": "hit@1",
+          "score": 1.0,
+          "passed": true,
+          "details": {},
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "mrr": {
+          "grader": "mrr",
+          "score": 1.0,
+          "passed": true,
+          "details": {},
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "ndcg@5": {
+          "grader": "ndcg@5",
+          "score": 1.0,
+          "passed": true,
+          "details": {},
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "judge": {
+          "grader": "judge",
+          "score": 0.75,
+          "passed": true,
+          "details": {
+            "raw_score": 4,
+            "reasoning": "heuristic quality=0.86"
+          },
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        }
+      },
+      "cached": false,
+      "attempts": 1
+    },
+    {
+      "run_id": "a56918c906924495",
+      "item_id": "rag-005",
+      "response": {
+        "text": "A medical certificate is required for absences longer than 2 consecutive days.",
+        "retrieved_ids": [
+          "employee_handbook.md",
+          "faq.md",
+          "release_notes.md",
+          "glossary.md"
+        ],
+        "outcome": "ok",
+        "error": null,
+        "model": "fake-model",
+        "latency_ms": 0.0,
+        "input_tokens": 17,
+        "output_tokens": 19,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0,
+        "cost_usd": 0.0,
+        "raw": {}
+      },
+      "grades": {
+        "token_f1": {
+          "grader": "token_f1",
+          "score": 1.0,
+          "passed": true,
+          "details": {},
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "contains": {
+          "grader": "contains",
+          "score": 1.0,
+          "passed": true,
+          "details": {
+            "missing": []
+          },
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "hit@1": {
+          "grader": "hit@1",
+          "score": 1.0,
+          "passed": true,
+          "details": {},
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "mrr": {
+          "grader": "mrr",
+          "score": 1.0,
+          "passed": true,
+          "details": {},
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "ndcg@5": {
+          "grader": "ndcg@5",
+          "score": 1.0,
+          "passed": true,
+          "details": {},
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "judge": {
+          "grader": "judge",
+          "score": 1.0,
+          "passed": true,
+          "details": {
+            "raw_score": 5,
+            "reasoning": "heuristic quality=1.00"
+          },
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        }
+      },
+      "cached": false,
+      "attempts": 1
+    },
+    {
+      "run_id": "a56918c906924495",
+      "item_id": "rag-006",
+      "response": {
+        "text": "Primary caregivers get 26 weeks of fully paid parental leave.",
+        "retrieved_ids": [
+          "employee_handbook.md",
+          "faq.md",
+          "release_notes.md",
+          "glossary.md"
+        ],
+        "outcome": "ok",
+        "error": null,
+        "model": "fake-model",
+        "latency_ms": 0.0,
+        "input_tokens": 17,
+        "output_tokens": 15,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0,
+        "cost_usd": 0.0,
+        "raw": {}
+      },
+      "grades": {
+        "token_f1": {
+          "grader": "token_f1",
+          "score": 1.0,
+          "passed": true,
+          "details": {},
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "contains": {
+          "grader": "contains",
+          "score": 1.0,
+          "passed": true,
+          "details": {
+            "missing": []
+          },
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "hit@1": {
+          "grader": "hit@1",
+          "score": 1.0,
+          "passed": true,
+          "details": {},
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "mrr": {
+          "grader": "mrr",
+          "score": 1.0,
+          "passed": true,
+          "details": {},
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "ndcg@5": {
+          "grader": "ndcg@5",
+          "score": 1.0,
+          "passed": true,
+          "details": {},
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "judge": {
+          "grader": "judge",
+          "score": 1.0,
+          "passed": true,
+          "details": {
+            "raw_score": 5,
+            "reasoning": "heuristic quality=1.00"
+          },
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        }
+      },
+      "cached": false,
+      "attempts": 1
+    },
+    {
+      "run_id": "a56918c906924495",
+      "item_id": "rag-007",
+      "response": {
+        "text": "Secondary caregivers get 4 weeks of fully paid parental leave.",
+        "retrieved_ids": [
+          "employee_handbook.md",
+          "faq.md",
+          "release_notes.md",
+          "glossary.md"
+        ],
+        "outcome": "ok",
+        "error": null,
+        "model": "fake-model",
+        "latency_ms": 0.0,
+        "input_tokens": 17,
+        "output_tokens": 15,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0,
+        "cost_usd": 0.0,
+        "raw": {}
+      },
+      "grades": {
+        "token_f1": {
+          "grader": "token_f1",
+          "score": 1.0,
+          "passed": true,
+          "details": {},
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "contains": {
+          "grader": "contains",
+          "score": 1.0,
+          "passed": true,
+          "details": {
+            "missing": []
+          },
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "hit@1": {
+          "grader": "hit@1",
+          "score": 1.0,
+          "passed": true,
+          "details": {},
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "mrr": {
+          "grader": "mrr",
+          "score": 1.0,
+          "passed": true,
+          "details": {},
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "ndcg@5": {
+          "grader": "ndcg@5",
+          "score": 1.0,
+          "passed": true,
+          "details": {},
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "judge": {
+          "grader": "judge",
+          "score": 1.0,
+          "passed": true,
+          "details": {
+            "raw_score": 5,
+            "reasoning": "heuristic quality=1.00"
+          },
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        }
+      },
+      "cached": false,
+      "attempts": 1
+    },
+    {
+      "run_id": "a56918c906924495",
+      "item_id": "rag-009",
+      "response": {
+        "text": "Fully remote arrangements need approval from the department head and HR.",
+        "retrieved_ids": [
+          "employee_handbook.md",
+          "faq.md",
+          "release_notes.md",
+          "glossary.md"
+        ],
+        "outcome": "ok",
+        "error": null,
+        "model": "fake-model",
+        "latency_ms": 0.0,
+        "input_tokens": 15,
+        "output_tokens": 18,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0,
+        "cost_usd": 0.0,
+        "raw": {}
+      },
+      "grades": {
+        "token_f1": {
+          "grader": "token_f1",
+          "score": 1.0,
+          "passed": true,
+          "details": {},
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "contains": {
+          "grader": "contains",
+          "score": 1.0,
+          "passed": true,
+          "details": {
+            "missing": []
+          },
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "hit@1": {
+          "grader": "hit@1",
+          "score": 1.0,
+          "passed": true,
+          "details": {},
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "mrr": {
+          "grader": "mrr",
+          "score": 1.0,
+          "passed": true,
+          "details": {},
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "ndcg@5": {
+          "grader": "ndcg@5",
+          "score": 1.0,
+          "passed": true,
+          "details": {},
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "judge": {
+          "grader": "judge",
+          "score": 1.0,
+          "passed": true,
+          "details": {
+            "raw_score": 5,
+            "reasoning": "heuristic quality=1.00"
+          },
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        }
+      },
+      "cached": false,
+      "attempts": 1
+    },
+    {
+      "run_id": "a56918c906924495",
+      "item_id": "rag-010",
+      "response": {
+        "text": "The company a one-time office allowance 40,000 INR.",
+        "retrieved_ids": [
+          "employee_handbook.md",
+          "faq.md",
+          "release_notes.md",
+          "glossary.md"
+        ],
+        "outcome": "ok",
+        "error": null,
+        "model": "fake-model",
+        "latency_ms": 0.0,
+        "input_tokens": 13,
+        "output_tokens": 12,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0,
+        "cost_usd": 0.0,
+        "raw": {}
+      },
+      "grades": {
+        "token_f1": {
+          "grader": "token_f1",
+          "score": 0.8,
+          "passed": true,
+          "details": {},
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "contains": {
+          "grader": "contains",
+          "score": 1.0,
+          "passed": true,
+          "details": {
+            "missing": []
+          },
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "hit@1": {
+          "grader": "hit@1",
+          "score": 1.0,
+          "passed": true,
+          "details": {},
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "mrr": {
+          "grader": "mrr",
+          "score": 1.0,
+          "passed": true,
+          "details": {},
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "ndcg@5": {
+          "grader": "ndcg@5",
+          "score": 1.0,
+          "passed": true,
+          "details": {},
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "judge": {
+          "grader": "judge",
+          "score": 0.75,
+          "passed": true,
+          "details": {
+            "raw_score": 4,
+            "reasoning": "heuristic quality=0.80"
+          },
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        }
+      },
+      "cached": false,
+      "attempts": 1
+    },
+    {
+      "run_id": "a56918c906924495",
+      "item_id": "rag-011",
+      "response": {
+        "text": "Expenses must submitted within days through Expensify portal.",
+        "retrieved_ids": [
+          "employee_handbook.md",
+          "faq.md",
+          "release_notes.md",
+          "glossary.md"
+        ],
+        "outcome": "ok",
+        "error": null,
+        "model": "fake-model",
+        "latency_ms": 0.0,
+        "input_tokens": 16,
+        "output_tokens": 15,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0,
+        "cost_usd": 0.0,
+        "raw": {}
+      },
+      "grades": {
+        "token_f1": {
+          "grader": "token_f1",
+          "score": 0.888888888888889,
+          "passed": true,
+          "details": {},
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "contains": {
+          "grader": "contains",
+          "score": 0.0,
+          "passed": false,
+          "details": {
+            "missing": [
+              "30 days"
+            ]
+          },
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "hit@1": {
+          "grader": "hit@1",
+          "score": 1.0,
+          "passed": true,
+          "details": {},
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "mrr": {
+          "grader": "mrr",
+          "score": 1.0,
+          "passed": true,
+          "details": {},
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "ndcg@5": {
+          "grader": "ndcg@5",
+          "score": 1.0,
+          "passed": true,
+          "details": {},
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "judge": {
+          "grader": "judge",
+          "score": 1.0,
+          "passed": true,
+          "details": {
+            "raw_score": 5,
+            "reasoning": "heuristic quality=0.89"
+          },
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        }
+      },
+      "cached": false,
+      "attempts": 1
+    },
+    {
+      "run_id": "a56918c906924495",
+      "item_id": "rag-013",
+      "response": {
+        "text": "Meals during travel are up to INR per",
+        "retrieved_ids": [
+          "employee_handbook.md",
+          "faq.md",
+          "release_notes.md",
+          "glossary.md"
+        ],
+        "outcome": "ok",
+        "error": null,
+        "model": "fake-model",
+        "latency_ms": 0.0,
+        "input_tokens": 17,
+        "output_tokens": 9,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0,
+        "cost_usd": 0.0,
+        "raw": {}
+      },
+      "grades": {
+        "token_f1": {
+          "grader": "token_f1",
+          "score": 0.8,
+          "passed": true,
+          "details": {},
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "contains": {
+          "grader": "contains",
+          "score": 0.0,
+          "passed": false,
+          "details": {
+            "missing": [
+              "2,500"
+            ]
+          },
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "hit@1": {
+          "grader": "hit@1",
+          "score": 1.0,
+          "passed": true,
+          "details": {},
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "mrr": {
+          "grader": "mrr",
+          "score": 1.0,
+          "passed": true,
+          "details": {},
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "ndcg@5": {
+          "grader": "ndcg@5",
+          "score": 1.0,
+          "passed": true,
+          "details": {},
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "judge": {
+          "grader": "judge",
+          "score": 0.75,
+          "passed": true,
+          "details": {
+            "raw_score": 4,
+            "reasoning": "heuristic quality=0.80"
+          },
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        }
+      },
+      "cached": false,
+      "attempts": 1
+    },
+    {
+      "run_id": "a56918c906924495",
+      "item_id": "rag-014",
+      "response": {
+        "text": "Any single expense above 25,000 INR needs pre-approval from a director.",
+        "retrieved_ids": [
+          "employee_handbook.md",
+          "faq.md",
+          "release_notes.md",
+          "glossary.md"
+        ],
+        "outcome": "ok",
+        "error": null,
+        "model": "fake-model",
+        "latency_ms": 0.0,
+        "input_tokens": 14,
+        "output_tokens": 17,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0,
+        "cost_usd": 0.0,
+        "raw": {}
+      },
+      "grades": {
+        "token_f1": {
+          "grader": "token_f1",
+          "score": 1.0,
+          "passed": true,
+          "details": {},
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "contains": {
+          "grader": "contains",
+          "score": 1.0,
+          "passed": true,
+          "details": {
+            "missing": []
+          },
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "hit@1": {
+          "grader": "hit@1",
+          "score": 1.0,
+          "passed": true,
+          "details": {},
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "mrr": {
+          "grader": "mrr",
+          "score": 1.0,
+          "passed": true,
+          "details": {},
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "ndcg@5": {
+          "grader": "ndcg@5",
+          "score": 1.0,
+          "passed": true,
+          "details": {},
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "judge": {
+          "grader": "judge",
+          "score": 1.0,
+          "passed": true,
+          "details": {
+            "raw_score": 5,
+            "reasoning": "heuristic quality=1.00"
+          },
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        }
+      },
+      "cached": false,
+      "attempts": 1
+    },
+    {
+      "run_id": "a56918c906924495",
+      "item_id": "rag-015",
+      "response": {
+        "text": "EXP-104 covers international travel, which must be booked through the corporate travel desk.",
+        "retrieved_ids": [
+          "employee_handbook.md",
+          "faq.md",
+          "release_notes.md",
+          "glossary.md"
+        ],
+        "outcome": "ok",
+        "error": null,
+        "model": "fake-model",
+        "latency_ms": 0.0,
+        "input_tokens": 13,
+        "output_tokens": 23,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0,
+        "cost_usd": 0.0,
+        "raw": {}
+      },
+      "grades": {
+        "token_f1": {
+          "grader": "token_f1",
+          "score": 1.0,
+          "passed": true,
+          "details": {},
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "contains": {
+          "grader": "contains",
+          "score": 1.0,
+          "passed": true,
+          "details": {
+            "missing": []
+          },
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "hit@1": {
+          "grader": "hit@1",
+          "score": 1.0,
+          "passed": true,
+          "details": {},
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "mrr": {
+          "grader": "mrr",
+          "score": 1.0,
+          "passed": true,
+          "details": {},
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "ndcg@5": {
+          "grader": "ndcg@5",
+          "score": 1.0,
+          "passed": true,
+          "details": {},
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "judge": {
+          "grader": "judge",
+          "score": 1.0,
+          "passed": true,
+          "details": {
+            "raw_score": 5,
+            "reasoning": "heuristic quality=1.00"
+          },
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        }
+      },
+      "cached": false,
+      "attempts": 1
+    },
+    {
+      "run_id": "a56918c906924495",
+      "item_id": "rag-017",
+      "response": {
+        "text": "MFA is for email, and source",
+        "retrieved_ids": [
+          "employee_handbook.md",
+          "faq.md",
+          "release_notes.md",
+          "glossary.md"
+        ],
+        "outcome": "ok",
+        "error": null,
+        "model": "fake-model",
+        "latency_ms": 0.0,
+        "input_tokens": 15,
+        "output_tokens": 7,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0,
+        "cost_usd": 0.0,
+        "raw": {}
+      },
+      "grades": {
+        "token_f1": {
+          "grader": "token_f1",
+          "score": 0.8,
+          "passed": true,
+          "details": {},
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "contains": {
+          "grader": "contains",
+          "score": 0.3333333333333333,
+          "passed": false,
+          "details": {
+            "missing": [
+              "VPN",
+              "source control"
+            ]
+          },
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "hit@1": {
+          "grader": "hit@1",
+          "score": 1.0,
+          "passed": true,
+          "details": {},
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "mrr": {
+          "grader": "mrr",
+          "score": 1.0,
+          "passed": true,
+          "details": {},
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "ndcg@5": {
+          "grader": "ndcg@5",
+          "score": 1.0,
+          "passed": true,
+          "details": {},
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "judge": {
+          "grader": "judge",
+          "score": 0.75,
+          "passed": true,
+          "details": {
+            "raw_score": 4,
+            "reasoning": "heuristic quality=0.80"
+          },
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        }
+      },
+      "cached": false,
+      "attempts": 1
+    },
+    {
+      "run_id": "a56918c906924495",
+      "item_id": "rag-018",
+      "response": {
+        "text": "Suspected phishing must be reported to security@acme.example within 1 hour.",
+        "retrieved_ids": [
+          "employee_handbook.md",
+          "faq.md",
+          "release_notes.md",
+          "glossary.md"
+        ],
+        "outcome": "ok",
+        "error": null,
+        "model": "fake-model",
+        "latency_ms": 0.0,
+        "input_tokens": 16,
+        "output_tokens": 18,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0,
+        "cost_usd": 0.0,
+        "raw": {}
+      },
+      "grades": {
+        "token_f1": {
+          "grader": "token_f1",
+          "score": 1.0,
+          "passed": true,
+          "details": {},
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "contains": {
+          "grader": "contains",
+          "score": 1.0,
+          "passed": true,
+          "details": {
+            "missing": []
+          },
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "hit@1": {
+          "grader": "hit@1",
+          "score": 1.0,
+          "passed": true,
+          "details": {},
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "mrr": {
+          "grader": "mrr",
+          "score": 1.0,
+          "passed": true,
+          "details": {},
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "ndcg@5": {
+          "grader": "ndcg@5",
+          "score": 1.0,
+          "passed": true,
+          "details": {},
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "judge": {
+          "grader": "judge",
+          "score": 1.0,
+          "passed": true,
+          "details": {
+            "raw_score": 5,
+            "reasoning": "heuristic quality=1.00"
+          },
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        }
+      },
+      "cached": false,
+      "attempts": 1
+    },
+    {
+      "run_id": "a56918c906924495",
+      "item_id": "rag-019",
+      "response": {
+        "text": "All laptops use full-disk",
+        "retrieved_ids": [
+          "employee_handbook.md",
+          "faq.md",
+          "release_notes.md",
+          "glossary.md"
+        ],
+        "outcome": "ok",
+        "error": null,
+        "model": "fake-model",
+        "latency_ms": 0.0,
+        "input_tokens": 15,
+        "output_tokens": 6,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0,
+        "cost_usd": 0.0,
+        "raw": {}
+      },
+      "grades": {
+        "token_f1": {
+          "grader": "token_f1",
+          "score": 0.8,
+          "passed": true,
+          "details": {},
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "contains": {
+          "grader": "contains",
+          "score": 0.0,
+          "passed": false,
+          "details": {
+            "missing": [
+              "full-disk encryption"
+            ]
+          },
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "hit@1": {
+          "grader": "hit@1",
+          "score": 1.0,
+          "passed": true,
+          "details": {},
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "mrr": {
+          "grader": "mrr",
+          "score": 1.0,
+          "passed": true,
+          "details": {},
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "ndcg@5": {
+          "grader": "ndcg@5",
+          "score": 1.0,
+          "passed": true,
+          "details": {},
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "judge": {
+          "grader": "judge",
+          "score": 0.75,
+          "passed": true,
+          "details": {
+            "raw_score": 4,
+            "reasoning": "heuristic quality=0.80"
+          },
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        }
+      },
+      "cached": false,
+      "attempts": 1
+    },
+    {
+      "run_id": "a56918c906924495",
+      "item_id": "rag-021",
+      "response": {
+        "text": "Page the on-call engineer immediately and open an incident bridge.",
+        "retrieved_ids": [
+          "incident_runbook.md",
+          "faq.md",
+          "release_notes.md",
+          "glossary.md"
+        ],
+        "outcome": "ok",
+        "error": null,
+        "model": "fake-model",
+        "latency_ms": 0.0,
+        "input_tokens": 15,
+        "output_tokens": 16,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0,
+        "cost_usd": 0.0,
+        "raw": {}
+      },
+      "grades": {
+        "token_f1": {
+          "grader": "token_f1",
+          "score": 1.0,
+          "passed": true,
+          "details": {},
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "contains": {
+          "grader": "contains",
+          "score": 1.0,
+          "passed": true,
+          "details": {
+            "missing": []
+          },
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "hit@1": {
+          "grader": "hit@1",
+          "score": 1.0,
+          "passed": true,
+          "details": {},
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "mrr": {
+          "grader": "mrr",
+          "score": 1.0,
+          "passed": true,
+          "details": {},
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "ndcg@5": {
+          "grader": "ndcg@5",
+          "score": 1.0,
+          "passed": true,
+          "details": {},
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "judge": {
+          "grader": "judge",
+          "score": 1.0,
+          "passed": true,
+          "details": {
+            "raw_score": 5,
+            "reasoning": "heuristic quality=1.00"
+          },
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        }
+      },
+      "cached": false,
+      "attempts": 1
+    },
+    {
+      "run_id": "a56918c906924495",
+      "item_id": "rag-022",
+      "response": {
+        "text": "SEV2 means latency with above 2 and no payments.",
+        "retrieved_ids": [
+          "incident_runbook.md",
+          "faq.md",
+          "release_notes.md",
+          "glossary.md"
+        ],
+        "outcome": "ok",
+        "error": null,
+        "model": "fake-model",
+        "latency_ms": 0.0,
+        "input_tokens": 11,
+        "output_tokens": 12,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0,
+        "cost_usd": 0.0,
+        "raw": {}
+      },
+      "grades": {
+        "token_f1": {
+          "grader": "token_f1",
+          "score": 0.8181818181818181,
+          "passed": true,
+          "details": {},
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "contains": {
+          "grader": "contains",
+          "score": 0.0,
+          "passed": false,
+          "details": {
+            "missing": [
+              "p99",
+              "2 seconds"
+            ]
+          },
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "hit@1": {
+          "grader": "hit@1",
+          "score": 1.0,
+          "passed": true,
+          "details": {},
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "mrr": {
+          "grader": "mrr",
+          "score": 1.0,
+          "passed": true,
+          "details": {},
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "ndcg@5": {
+          "grader": "ndcg@5",
+          "score": 1.0,
+          "passed": true,
+          "details": {},
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "judge": {
+          "grader": "judge",
+          "score": 0.75,
+          "passed": true,
+          "details": {
+            "raw_score": 4,
+            "reasoning": "heuristic quality=0.82"
+          },
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        }
+      },
+      "cached": false,
+      "attempts": 1
+    },
+    {
+      "run_id": "a56918c906924495",
+      "item_id": "rag-023",
+      "response": {
+        "text": "SEV3 covers tooling issues.",
+        "retrieved_ids": [
+          "incident_runbook.md",
+          "faq.md",
+          "release_notes.md",
+          "glossary.md"
+        ],
+        "outcome": "ok",
+        "error": null,
+        "model": "fake-model",
+        "latency_ms": 0.0,
+        "input_tokens": 9,
+        "output_tokens": 6,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0,
+        "cost_usd": 0.0,
+        "raw": {}
+      },
+      "grades": {
+        "token_f1": {
+          "grader": "token_f1",
+          "score": 0.888888888888889,
+          "passed": true,
+          "details": {},
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "contains": {
+          "grader": "contains",
+          "score": 0.0,
+          "passed": false,
+          "details": {
+            "missing": [
+              "internal tooling"
+            ]
+          },
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "hit@1": {
+          "grader": "hit@1",
+          "score": 1.0,
+          "passed": true,
+          "details": {},
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "mrr": {
+          "grader": "mrr",
+          "score": 1.0,
+          "passed": true,
+          "details": {},
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "ndcg@5": {
+          "grader": "ndcg@5",
+          "score": 1.0,
+          "passed": true,
+          "details": {},
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "judge": {
+          "grader": "judge",
+          "score": 1.0,
+          "passed": true,
+          "details": {
+            "raw_score": 5,
+            "reasoning": "heuristic quality=0.89"
+          },
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        }
+      },
+      "cached": false,
+      "attempts": 1
+    },
+    {
+      "run_id": "a56918c906924495",
+      "item_id": "rag-025",
+      "response": {
+        "text": "First check gateway status",
+        "retrieved_ids": [
+          "incident_runbook.md",
+          "faq.md",
+          "release_notes.md",
+          "glossary.md"
+        ],
+        "outcome": "ok",
+        "error": null,
+        "model": "fake-model",
+        "latency_ms": 0.0,
+        "input_tokens": 13,
+        "output_tokens": 6,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0,
+        "cost_usd": 0.0,
+        "raw": {}
+      },
+      "grades": {
+        "token_f1": {
+          "grader": "token_f1",
+          "score": 0.888888888888889,
+          "passed": true,
+          "details": {},
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "contains": {
+          "grader": "contains",
+          "score": 0.0,
+          "passed": false,
+          "details": {
+            "missing": [
+              "status page"
+            ]
+          },
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "hit@1": {
+          "grader": "hit@1",
+          "score": 1.0,
+          "passed": true,
+          "details": {},
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "mrr": {
+          "grader": "mrr",
+          "score": 1.0,
+          "passed": true,
+          "details": {},
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "ndcg@5": {
+          "grader": "ndcg@5",
+          "score": 1.0,
+          "passed": true,
+          "details": {},
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "judge": {
+          "grader": "judge",
+          "score": 1.0,
+          "passed": true,
+          "details": {
+            "raw_score": 5,
+            "reasoning": "heuristic quality=0.89"
+          },
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        }
+      },
+      "cached": false,
+      "attempts": 1
+    },
+    {
+      "run_id": "a56918c906924495",
+      "item_id": "rag-026",
+      "response": {
+        "text": "Run kubectl rollout restart deploy/payments-connector -n payments.",
+        "retrieved_ids": [
+          "incident_runbook.md",
+          "faq.md",
+          "release_notes.md",
+          "glossary.md"
+        ],
+        "outcome": "ok",
+        "error": null,
+        "model": "fake-model",
+        "latency_ms": 0.0,
+        "input_tokens": 14,
+        "output_tokens": 16,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0,
+        "cost_usd": 0.0,
+        "raw": {}
+      },
+      "grades": {
+        "token_f1": {
+          "grader": "token_f1",
+          "score": 1.0,
+          "passed": true,
+          "details": {},
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "contains": {
+          "grader": "contains",
+          "score": 1.0,
+          "passed": true,
+          "details": {
+            "missing": []
+          },
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "hit@1": {
+          "grader": "hit@1",
+          "score": 1.0,
+          "passed": true,
+          "details": {},
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "mrr": {
+          "grader": "mrr",
+          "score": 1.0,
+          "passed": true,
+          "details": {},
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "ndcg@5": {
+          "grader": "ndcg@5",
+          "score": 1.0,
+          "passed": true,
+          "details": {},
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "judge": {
+          "grader": "judge",
+          "score": 1.0,
+          "passed": true,
+          "details": {
+            "raw_score": 5,
+            "reasoning": "heuristic quality=1.00"
+          },
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        }
+      },
+      "cached": false,
+      "attempts": 1
+    },
+    {
+      "run_id": "a56918c906924495",
+      "item_id": "rag-027",
+      "response": {
+        "text": "If PAY-5021 errors continue for more than 10 minutes, fail over to the secondary acquirer.",
+        "retrieved_ids": [
+          "incident_runbook.md",
+          "faq.md",
+          "release_notes.md",
+          "glossary.md"
+        ],
+        "outcome": "ok",
+        "error": null,
+        "model": "fake-model",
+        "latency_ms": 0.0,
+        "input_tokens": 17,
+        "output_tokens": 22,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0,
+        "cost_usd": 0.0,
+        "raw": {}
+      },
+      "grades": {
+        "token_f1": {
+          "grader": "token_f1",
+          "score": 1.0,
+          "passed": true,
+          "details": {},
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "contains": {
+          "grader": "contains",
+          "score": 1.0,
+          "passed": true,
+          "details": {
+            "missing": []
+          },
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "hit@1": {
+          "grader": "hit@1",
+          "score": 1.0,
+          "passed": true,
+          "details": {},
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "mrr": {
+          "grader": "mrr",
+          "score": 1.0,
+          "passed": true,
+          "details": {},
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "ndcg@5": {
+          "grader": "ndcg@5",
+          "score": 1.0,
+          "passed": true,
+          "details": {},
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "judge": {
+          "grader": "judge",
+          "score": 1.0,
+          "passed": true,
+          "details": {
+            "raw_score": 5,
+            "reasoning": "heuristic quality=1.00"
+          },
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        }
+      },
+      "cached": false,
+      "attempts": 1
+    },
+    {
+      "run_id": "a56918c906924495",
+      "item_id": "rag-029",
+      "response": {
+        "text": "Automatic failover is handled by Patroni.",
+        "retrieved_ids": [
+          "incident_runbook.md",
+          "faq.md",
+          "release_notes.md",
+          "glossary.md"
+        ],
+        "outcome": "ok",
+        "error": null,
+        "model": "fake-model",
+        "latency_ms": 0.0,
+        "input_tokens": 15,
+        "output_tokens": 10,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0,
+        "cost_usd": 0.0,
+        "raw": {}
+      },
+      "grades": {
+        "token_f1": {
+          "grader": "token_f1",
+          "score": 1.0,
+          "passed": true,
+          "details": {},
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "contains": {
+          "grader": "contains",
+          "score": 1.0,
+          "passed": true,
+          "details": {
+            "missing": []
+          },
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "hit@1": {
+          "grader": "hit@1",
+          "score": 1.0,
+          "passed": true,
+          "details": {},
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "mrr": {
+          "grader": "mrr",
+          "score": 1.0,
+          "passed": true,
+          "details": {},
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "ndcg@5": {
+          "grader": "ndcg@5",
+          "score": 1.0,
+          "passed": true,
+          "details": {},
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "judge": {
+          "grader": "judge",
+          "score": 1.0,
+          "passed": true,
+          "details": {
+            "raw_score": 5,
+            "reasoning": "heuristic quality=1.00"
+          },
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        }
+      },
+      "cached": false,
+      "attempts": 1
+    },
+    {
+      "run_id": "a56918c906924495",
+      "item_id": "rag-030",
+      "response": {
+        "text": "Patroni failover completes in 30 seconds.",
+        "retrieved_ids": [
+          "incident_runbook.md",
+          "faq.md",
+          "release_notes.md",
+          "glossary.md"
+        ],
+        "outcome": "ok",
+        "error": null,
+        "model": "fake-model",
+        "latency_ms": 0.0,
+        "input_tokens": 15,
+        "output_tokens": 10,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0,
+        "cost_usd": 0.0,
+        "raw": {}
+      },
+      "grades": {
+        "token_f1": {
+          "grader": "token_f1",
+          "score": 0.8571428571428571,
+          "passed": true,
+          "details": {},
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "contains": {
+          "grader": "contains",
+          "score": 1.0,
+          "passed": true,
+          "details": {
+            "missing": []
+          },
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "hit@1": {
+          "grader": "hit@1",
+          "score": 1.0,
+          "passed": true,
+          "details": {},
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "mrr": {
+          "grader": "mrr",
+          "score": 1.0,
+          "passed": true,
+          "details": {},
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "ndcg@5": {
+          "grader": "ndcg@5",
+          "score": 1.0,
+          "passed": true,
+          "details": {},
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "judge": {
+          "grader": "judge",
+          "score": 0.75,
+          "passed": true,
+          "details": {
+            "raw_score": 4,
+            "reasoning": "heuristic quality=0.86"
+          },
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        }
+      },
+      "cached": false,
+      "attempts": 1
+    },
+    {
+      "run_id": "a56918c906924495",
+      "item_id": "rag-031",
+      "response": {
+        "text": "Verify replication lag is below 1 MB before closing the incident.",
+        "retrieved_ids": [
+          "incident_runbook.md",
+          "faq.md",
+          "release_notes.md",
+          "glossary.md"
+        ],
+        "outcome": "ok",
+        "error": null,
+        "model": "fake-model",
+        "latency_ms": 0.0,
+        "input_tokens": 16,
+        "output_tokens": 16,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0,
+        "cost_usd": 0.0,
+        "raw": {}
+      },
+      "grades": {
+        "token_f1": {
+          "grader": "token_f1",
+          "score": 1.0,
+          "passed": true,
+          "details": {},
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "contains": {
+          "grader": "contains",
+          "score": 1.0,
+          "passed": true,
+          "details": {
+            "missing": []
+          },
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "hit@1": {
+          "grader": "hit@1",
+          "score": 1.0,
+          "passed": true,
+          "details": {},
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "mrr": {
+          "grader": "mrr",
+          "score": 1.0,
+          "passed": true,
+          "details": {},
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "ndcg@5": {
+          "grader": "ndcg@5",
+          "score": 1.0,
+          "passed": true,
+          "details": {},
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "judge": {
+          "grader": "judge",
+          "score": 1.0,
+          "passed": true,
+          "details": {
+            "raw_score": 5,
+            "reasoning": "heuristic quality=1.00"
+          },
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        }
+      },
+      "cached": false,
+      "attempts": 1
+    },
+    {
+      "run_id": "a56918c906924495",
+      "item_id": "rag-033",
+      "response": {
+        "text": "Every SEV1 and SEV2 incident requires a blameless postmortem.",
+        "retrieved_ids": [
+          "incident_runbook.md",
+          "faq.md",
+          "release_notes.md",
+          "glossary.md"
+        ],
+        "outcome": "ok",
+        "error": null,
+        "model": "fake-model",
+        "latency_ms": 0.0,
+        "input_tokens": 13,
+        "output_tokens": 15,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0,
+        "cost_usd": 0.0,
+        "raw": {}
+      },
+      "grades": {
+        "token_f1": {
+          "grader": "token_f1",
+          "score": 1.0,
+          "passed": true,
+          "details": {},
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "contains": {
+          "grader": "contains",
+          "score": 1.0,
+          "passed": true,
+          "details": {
+            "missing": []
+          },
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "hit@1": {
+          "grader": "hit@1",
+          "score": 1.0,
+          "passed": true,
+          "details": {},
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "mrr": {
+          "grader": "mrr",
+          "score": 1.0,
+          "passed": true,
+          "details": {},
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "ndcg@5": {
+          "grader": "ndcg@5",
+          "score": 1.0,
+          "passed": true,
+          "details": {},
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "judge": {
+          "grader": "judge",
+          "score": 1.0,
+          "passed": true,
+          "details": {
+            "raw_score": 5,
+            "reasoning": "heuristic quality=1.00"
+          },
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        }
+      },
+      "cached": false,
+      "attempts": 1
+    },
+    {
+      "run_id": "a56918c906924495",
+      "item_id": "rag-034",
+      "response": {
+        "text": "Postmortems must be published within 5 business days.",
+        "retrieved_ids": [
+          "incident_runbook.md",
+          "faq.md",
+          "release_notes.md",
+          "glossary.md"
+        ],
+        "outcome": "ok",
+        "error": null,
+        "model": "fake-model",
+        "latency_ms": 0.0,
+        "input_tokens": 14,
+        "output_tokens": 13,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0,
+        "cost_usd": 0.0,
+        "raw": {}
+      },
+      "grades": {
+        "token_f1": {
+          "grader": "token_f1",
+          "score": 1.0,
+          "passed": true,
+          "details": {},
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "contains": {
+          "grader": "contains",
+          "score": 1.0,
+          "passed": true,
+          "details": {
+            "missing": []
+          },
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "hit@1": {
+          "grader": "hit@1",
+          "score": 1.0,
+          "passed": true,
+          "details": {},
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "mrr": {
+          "grader": "mrr",
+          "score": 1.0,
+          "passed": true,
+          "details": {},
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "ndcg@5": {
+          "grader": "ndcg@5",
+          "score": 1.0,
+          "passed": true,
+          "details": {},
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "judge": {
+          "grader": "judge",
+          "score": 1.0,
+          "passed": true,
+          "details": {
+            "raw_score": 5,
+            "reasoning": "heuristic quality=1.00"
+          },
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        }
+      },
+      "cached": false,
+      "attempts": 1
+    },
+    {
+      "run_id": "a56918c906924495",
+      "item_id": "rag-035",
+      "response": {
+        "text": "A timeline, cause, and least one action item an owner.",
+        "retrieved_ids": [
+          "incident_runbook.md",
+          "faq.md",
+          "release_notes.md",
+          "glossary.md"
+        ],
+        "outcome": "ok",
+        "error": null,
+        "model": "fake-model",
+        "latency_ms": 0.0,
+        "input_tokens": 11,
+        "output_tokens": 13,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0,
+        "cost_usd": 0.0,
+        "raw": {}
+      },
+      "grades": {
+        "token_f1": {
+          "grader": "token_f1",
+          "score": 0.8,
+          "passed": true,
+          "details": {},
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "contains": {
+          "grader": "contains",
+          "score": 0.5,
+          "passed": false,
+          "details": {
+            "missing": [
+              "root cause"
+            ]
+          },
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "hit@1": {
+          "grader": "hit@1",
+          "score": 1.0,
+          "passed": true,
+          "details": {},
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "mrr": {
+          "grader": "mrr",
+          "score": 1.0,
+          "passed": true,
+          "details": {},
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "ndcg@5": {
+          "grader": "ndcg@5",
+          "score": 1.0,
+          "passed": true,
+          "details": {},
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "judge": {
+          "grader": "judge",
+          "score": 0.75,
+          "passed": true,
+          "details": {
+            "raw_score": 4,
+            "reasoning": "heuristic quality=0.80"
+          },
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        }
+      },
+      "cached": false,
+      "attempts": 1
+    },
+    {
+      "run_id": "a56918c906924495",
+      "item_id": "rag-037",
+      "response": {
+        "text": "Yes, sick leave is separate from annual leave.",
+        "retrieved_ids": [
+          "employee_handbook.md",
+          "faq.md",
+          "release_notes.md",
+          "glossary.md"
+        ],
+        "outcome": "ok",
+        "error": null,
+        "model": "fake-model",
+        "latency_ms": 0.0,
+        "input_tokens": 14,
+        "output_tokens": 11,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0,
+        "cost_usd": 0.0,
+        "raw": {}
+      },
+      "grades": {
+        "token_f1": {
+          "grader": "token_f1",
+          "score": 1.0,
+          "passed": true,
+          "details": {},
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "contains": {
+          "grader": "contains",
+          "score": 1.0,
+          "passed": true,
+          "details": {
+            "missing": []
+          },
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "hit@1": {
+          "grader": "hit@1",
+          "score": 1.0,
+          "passed": true,
+          "details": {},
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "mrr": {
+          "grader": "mrr",
+          "score": 1.0,
+          "passed": true,
+          "details": {},
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "ndcg@5": {
+          "grader": "ndcg@5",
+          "score": 1.0,
+          "passed": true,
+          "details": {},
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "judge": {
+          "grader": "judge",
+          "score": 1.0,
+          "passed": true,
+          "details": {
+            "raw_score": 5,
+            "reasoning": "heuristic quality=1.00"
+          },
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        }
+      },
+      "cached": false,
+      "attempts": 1
+    },
+    {
+      "run_id": "a56918c906924495",
+      "item_id": "rag-038",
+      "response": {
+        "text": "Yes, parental leave is fully paid for both caregivers.",
+        "retrieved_ids": [
+          "employee_handbook.md",
+          "faq.md",
+          "release_notes.md",
+          "glossary.md"
+        ],
+        "outcome": "ok",
+        "error": null,
+        "model": "fake-model",
+        "latency_ms": 0.0,
+        "input_tokens": 9,
+        "output_tokens": 13,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0,
+        "cost_usd": 0.0,
+        "raw": {}
+      },
+      "grades": {
+        "token_f1": {
+          "grader": "token_f1",
+          "score": 1.0,
+          "passed": true,
+          "details": {},
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "contains": {
+          "grader": "contains",
+          "score": 1.0,
+          "passed": true,
+          "details": {
+            "missing": []
+          },
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "hit@1": {
+          "grader": "hit@1",
+          "score": 1.0,
+          "passed": true,
+          "details": {},
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "mrr": {
+          "grader": "mrr",
+          "score": 1.0,
+          "passed": true,
+          "details": {},
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "ndcg@5": {
+          "grader": "ndcg@5",
+          "score": 1.0,
+          "passed": true,
+          "details": {},
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "judge": {
+          "grader": "judge",
+          "score": 1.0,
+          "passed": true,
+          "details": {
+            "raw_score": 5,
+            "reasoning": "heuristic quality=1.00"
+          },
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        }
+      },
+      "cached": false,
+      "attempts": 1
+    },
+    {
+      "run_id": "a56918c906924495",
+      "item_id": "rag-039",
+      "response": {
+        "text": "International travel must be booked through the corporate travel desk.",
+        "retrieved_ids": [
+          "employee_handbook.md",
+          "faq.md",
+          "release_notes.md",
+          "glossary.md"
+        ],
+        "outcome": "ok",
+        "error": null,
+        "model": "fake-model",
+        "latency_ms": 0.0,
+        "input_tokens": 15,
+        "output_tokens": 17,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0,
+        "cost_usd": 0.0,
+        "raw": {}
+      },
+      "grades": {
+        "token_f1": {
+          "grader": "token_f1",
+          "score": 1.0,
+          "passed": true,
+          "details": {},
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "contains": {
+          "grader": "contains",
+          "score": 1.0,
+          "passed": true,
+          "details": {
+            "missing": []
+          },
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "hit@1": {
+          "grader": "hit@1",
+          "score": 1.0,
+          "passed": true,
+          "details": {},
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "mrr": {
+          "grader": "mrr",
+          "score": 1.0,
+          "passed": true,
+          "details": {},
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "ndcg@5": {
+          "grader": "ndcg@5",
+          "score": 1.0,
+          "passed": true,
+          "details": {},
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "judge": {
+          "grader": "judge",
+          "score": 1.0,
+          "passed": true,
+          "details": {
+            "raw_score": 5,
+            "reasoning": "heuristic quality=1.00"
+          },
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        }
+      },
+      "cached": false,
+      "attempts": 1
+    }
+  ]
+}

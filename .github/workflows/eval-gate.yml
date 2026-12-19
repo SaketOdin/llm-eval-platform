@@ -1,0 +1,53 @@
+# Example quality gate for an LLM application repo: on every PR that touches prompts,
+# the RAG service or the eval set, run the eval suite and fail the PR if quality
+# dropped significantly versus the committed baseline (paired bootstrap, see
+# evals/suites/*.toml [gate]). The markdown summary lands on the run page.
+#
+# The live job needs an ANTHROPIC_API_KEY repository secret; on forks (no secrets)
+# only the offline gate runs.
+name: Eval gate
+
+on:
+  pull_request:
+    paths:
+      - "evals/**"
+      - "evalp/**"
+      - ".github/workflows/eval-gate.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  offline-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -e .
+      - name: Gate (fake target)
+        run: |
+          evalp --db gate.db gate evals/suites/rag_ci.toml \
+            --baseline evals/baselines/rag_ci.json --report eval-report.html
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: eval-report-offline, path: eval-report.html, if-no-files-found: ignore }
+
+  live-gate:
+    # Only when the secret exists and the baseline for the live suite is committed.
+    if: ${{ github.event.pull_request.head.repo.full_name == github.repository && hashFiles('evals/baselines/rag_claude.json') != '' }}
+    runs-on: ubuntu-latest
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -e .
+      - name: Gate (Claude target + Claude judge)
+        run: |
+          evalp --db gate.db gate evals/suites/rag_claude.toml \
+            --baseline evals/baselines/rag_claude.json --report eval-report.html
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: eval-report-live, path: eval-report.html, if-no-files-found: ignore }
