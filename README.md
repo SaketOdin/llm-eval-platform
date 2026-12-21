@@ -266,7 +266,7 @@ Environment variables prefixed `EVALP_` (see `evalp/config.py`, `.env.example`):
 Python 3.12 · FastAPI · Pydantic · Anthropic Claude API · SQLite / PostgreSQL ·
 jsonschema · structlog · Prometheus · Docker · Kubernetes · GitHub Actions.
 
-Designed and directed by Saket Gupta; code largely written with Claude (AI pair-programmer). Design decisions are documented in `docs/`.
+Design decisions are documented in `docs/`.
 
 ## Run in a dev container
 
